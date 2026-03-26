@@ -1,0 +1,62 @@
+<?php
+require_once '../orga/database.php';
+$titre_page = 'Connexion';
+require_once '../orga/header.php';
+
+$erreur = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nom_utilisateur = $_POST['nom_utilisateur'] ?? '';
+    $mot_de_passe = $_POST['mot_de_passe'] ?? '';
+
+    if (empty($nom_utilisateur) || empty($mot_de_passe)) {
+        $erreur = 'Veuillez remplir tous les champs.';
+    } else {
+        $stmt = $pdo->prepare('SELECT id, nom_utilisateur, mot_de_passe FROM utilisateurs WHERE nom_utilisateur = ?');
+        $stmt->execute([$nom_utilisateur]);
+        $utilisateur = $stmt->fetch();
+
+        if ($utilisateur && password_verify($mot_de_passe, $utilisateur['mot_de_passe'])) {
+            $_SESSION['utilisateur_id'] = $utilisateur['id'];
+            $_SESSION['nom_utilisateur'] = $utilisateur['nom_utilisateur'];
+            header('Location: ../index.php');
+            exit;
+        } else {
+            $erreur = 'Nom d\'utilisateur ou mot de passe incorrect.';
+        }
+    }
+}
+?>
+
+<section class="connexion">
+    <header class="page-header">
+        <h2>Connexion</h2>
+        <nav class="breadcrumb">
+            <a href="../index.php">Accueil</a> > Connexion
+        </nav>
+    </header>
+
+    <?php if ($erreur): ?>
+        <div class="erreur"><?= htmlspecialchars($erreur) ?></div>
+    <?php endif; ?>
+
+    <form method="POST" class="form-connexion">
+        <div class="form-group">
+            <label for="nom_utilisateur">Nom d'utilisateur :</label>
+            <input type="text" id="nom_utilisateur" name="nom_utilisateur" required>
+        </div>
+
+        <div class="form-group">
+            <label for="mot_de_passe">Mot de passe :</label>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Se connecter</button>
+    </form>
+
+    <p class="form-link">
+        Pas encore de compte ? <a href="/Internet-Movies-DataBase/pages/inscription.php">S'inscrire</a>
+    </p>
+</section>
+
+<?php require_once '../orga/footer.php'; ?>
