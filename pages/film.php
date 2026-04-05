@@ -3,34 +3,34 @@ require_once '../orga/database.php';
 $titre_page = 'Détails du film';
 require_once '../orga/header.php';
 
-$film_id = $_GET['id'] ?? 0;
+$id_film = $_GET['id'] ?? 0;
 $film = null;
 $acteurs = [];
 $realisateur = null;
 
-if ($film_id > 0) {
-    $stmt = $pdo->prepare('
+if ($id_film > 0) {
+    $requete = $pdo->prepare('
         SELECT f.*, r.prenom AS realisateur_prenom, r.nom AS realisateur_nom, c.nom AS categorie_nom
         FROM films f
         JOIN realisateurs r ON f.realisateur_id = r.id
         JOIN categories c ON f.categorie_id = c.id
         WHERE f.id = ?
     ');
-    $stmt->execute([$film_id]);
-    $film = $stmt->fetch();
+    $requete->execute([$id_film]);
+    $film = $requete->fetch();
 
     if ($film) {
         $titre_page = htmlspecialchars($film['titre']);
 
-        $stmt = $pdo->prepare('
+        $requete = $pdo->prepare('
             SELECT a.id, a.prenom, a.nom
             FROM acteurs a
             JOIN film_acteur fa ON a.id = fa.acteur_id
             WHERE fa.film_id = ?
             ORDER BY a.nom
         ');
-        $stmt->execute([$film_id]);
-        $acteurs = $stmt->fetchAll();
+        $requete->execute([$id_film]);
+        $acteurs = $requete->fetchAll();
 
         $realisateur = [
             'id' => $film['realisateur_id'],
@@ -55,7 +55,7 @@ if ($film_id > 0) {
                 <a href="../index.php">Accueil</a> > Film
             </nav>
         </header>
-        
+
         <div class="film-header">
             <div class="film-image">
                 <img src="../img/<?= htmlspecialchars($film['image']) ?>" alt="<?= htmlspecialchars($film['titre']) ?>">
@@ -110,7 +110,7 @@ if ($film_id > 0) {
         <?php endif; ?>
 
         <div class="film-retour">
-            <a href="/index.php">← Retour à l'accueil</a>
+            <a href="../index.php">← Retour à l'accueil</a>
         </div>
     <?php endif; ?>
 </section>

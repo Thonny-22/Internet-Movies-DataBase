@@ -64,7 +64,26 @@ CREATE TABLE IF NOT EXISTS achats (
     id           INT AUTO_INCREMENT PRIMARY KEY,
     utilisateur_id      INT NOT NULL,
     film_id     INT NOT NULL,
+    prix DECIMAL(5,2) NOT NULL,
     achete_le TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (utilisateur_id)  REFERENCES utilisateurs(id)  ON DELETE CASCADE,
+    FOREIGN KEY (film_id) REFERENCES films(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS commandes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    utilisateur_id INT NOT NULL,
+    total DECIMAL(10,2) NOT NULL,
+    statut VARCHAR(50) DEFAULT 'en_attente',
+    cree_le TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS commande_films (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    commande_id INT NOT NULL,
+    film_id INT NOT NULL,
+    prix DECIMAL(5,2) NOT NULL,
+    FOREIGN KEY (commande_id) REFERENCES commandes(id) ON DELETE CASCADE,
     FOREIGN KEY (film_id) REFERENCES films(id) ON DELETE CASCADE
 );

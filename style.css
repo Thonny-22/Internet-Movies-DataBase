@@ -1,20 +1,62 @@
-/* Reset et base */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+header {
+    position: static;
+    top: auto;
+    z-index: auto;
+}
+
+header:first-child {
+    position: static;
+    top: auto;
+    z-index: auto;
+}
+
+body header {
+    position: static;
+    top: auto;
+    z-index: auto;
+}
+
+.page-header {
+    position: static;
+    top: auto;
+    z-index: auto;
+}
+
+section .page-header {
+    position: static;
+    top: auto;
+    z-index: auto;
+}
+
+.film-detail .page-header {
+    position: static;
+    top: auto;
+    z-index: auto;
+}
+
+header[style*="position"] {
+    position: static;
+}
+
+.page-header[style*="position"] {
+    position: static;
+}
+
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background-color: #f4f4f4;
+    color: #000000;
+    background-color: #f5f5f5;
 }
 
-/* Header */
 header {
-    background-color: #2c3e50;
+    background-color: #1a1a1a;
     color: white;
     padding: 1rem 0;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -34,27 +76,16 @@ header {
     gap: 1rem;
 }
 
-.header-logo {
-    flex: 0 0 auto;
-}
-
 .header-logo a {
     color: white;
     text-decoration: none;
     font-size: 1.5rem;
     font-weight: bold;
-    display: block;
-    padding: 0.5rem 1rem;
-}
-
-.header-logo a:hover {
-    color: #3498db;
 }
 
 .header-nav {
     display: flex;
-    gap: 0.5rem;
-    flex: 0 0 auto;
+    gap: 1rem;
 }
 
 .header-nav a {
@@ -63,48 +94,16 @@ header {
     padding: 0.5rem 1rem;
     border-radius: 5px;
     transition: background-color 0.3s;
-    display: block;
 }
 
 .header-nav a:hover {
-    background-color: #34495e;
-}
-
-.header-search {
-    display: flex;
-    gap: 0.5rem;
-    flex: 1 1 auto;
-    max-width: 300px;
-}
-
-.header-search input {
-    padding: 0.5rem;
-    border: none;
-    border-radius: 5px;
-    outline: none;
-    flex: 1;
-}
-
-.header-search button {
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 5px;
-    background-color: #3498db;
-    color: white;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    white-space: nowrap;
-}
-
-.header-search button:hover {
-    background-color: #2980b9;
+    background-color: rgba(255,255,255,0.1);
 }
 
 .header-user {
     display: flex;
-    gap: 0.5rem;
+    gap: 1rem;
     align-items: center;
-    flex: 0 0 auto;
 }
 
 .header-user a {
@@ -113,69 +112,65 @@ header {
     padding: 0.5rem 1rem;
     border-radius: 5px;
     transition: background-color 0.3s;
-    display: block;
-    white-space: nowrap;
 }
 
 .header-user a:hover {
-    background-color: #34495e;
+    background-color: rgba(255,255,255,0.1);
 }
 
-/* Main content */
 main {
     max-width: 1200px;
     margin: 2rem auto;
-    padding: 0 1rem;
+    padding: 0 2rem;
 }
 
-/* Hero section */
 .hero {
     text-align: center;
-    padding: 3rem 2rem;
-    background-color: #3498db;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    border-radius: 8px;
+    border-radius: 10px;
     margin-bottom: 2rem;
 }
 
 .hero h1 {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-bottom: 1rem;
 }
 
 .hero p {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     opacity: 0.9;
 }
 
-/* Film grid */
 .grille-films {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
+    gap: 2rem;
+    margin-bottom: 2rem;
 }
 
 .carte-film {
     background: white;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .carte-film:hover {
     transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
 }
 
 .carte-film img {
     width: 100%;
-    height: 350px;
+    height: 300px;
     object-fit: cover;
 }
 
 .carte-film-infos {
-    padding: 1rem;
+    padding: 1.5rem;
 }
 
 .carte-film h3 {
@@ -183,114 +178,47 @@ main {
 }
 
 .carte-film h3 a {
-    color: #333;
+    color: #000000;
     text-decoration: none;
-    font-size: 1.1rem;
 }
 
 .carte-film h3 a:hover {
-    color: #3498db;
+    color: #ff6b6b;
 }
 
 .carte-film .realisateur {
-    color: #666;
+    color: #666666;
     font-size: 0.9rem;
     margin-bottom: 0.5rem;
 }
 
 .carte-film .prix {
+    color: #2ecc71;
     font-weight: bold;
-    color: #3498db;
-    font-size: 1.2rem;
     margin-bottom: 1rem;
 }
 
-.carte-film form button,
-.carte-film a {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    background-color: #3498db;
-    color: white;
-    text-decoration: none;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.carte-film form button:hover,
-.carte-film a:hover {
-    background-color: #2980b9;
-}
-
-/* Forms */
-.form-connexion,
-.form-inscription,
-.form-change-password {
-    max-width: 400px;
-    margin: 2rem auto;
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.form-group {
-    margin-bottom: 1rem;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 1rem;
-}
-
-.form-group input:focus {
-    outline: none;
-    border-color: #3498db;
-}
-
-.btn-submit {
-    width: 100%;
-    padding: 0.75rem;
-    background-color: #3498db;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.btn-submit:hover {
-    background-color: #2980b9;
-}
-
-.form-link {
-    text-align: center;
+.carte-film form {
     margin-top: 1rem;
 }
 
-.form-link a {
-    color: #3498db;
-    text-decoration: none;
+.carte-film button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
 }
 
-.form-link a:hover {
-    text-decoration: underline;
+.carte-film button:hover {
+    background-color: #ff5252;
 }
 
-/* Messages */
 .erreur {
-    background-color: #e74c3c;
+    background-color: #ff4757;
     color: white;
     padding: 1rem;
     border-radius: 5px;
@@ -298,14 +226,13 @@ main {
 }
 
 .success {
-    background-color: #27ae60;
+    background-color: #2ecc71;
     color: white;
     padding: 1rem;
     border-radius: 5px;
     margin-bottom: 1rem;
 }
 
-/* Film detail */
 .film-detail {
     max-width: 1200px;
     margin: 0 auto;
@@ -334,9 +261,7 @@ main {
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     max-width: 500px;
-    position: sticky;
-    top: 2rem;
-    align-self: start;
+    position: static;
 }
 
 .film-meta {
@@ -356,7 +281,7 @@ main {
 .btn-ajouter-panier, .btn-connexion-panier {
     display: inline-block;
     padding: 1rem 2rem;
-    background-color: #3498db;
+    background-color: #ff6b6b;
     color: white;
     text-decoration: none;
     border-radius: 8px;
@@ -366,67 +291,64 @@ main {
 }
 
 .btn-ajouter-panier:hover, .btn-connexion-panier:hover {
-    background-color: #2980b9;
+    background-color: #ff5252;
 }
 
 .film-description {
     margin-bottom: 2rem;
     padding: 1.5rem;
-    background-color: #f8f9fa;
+    background-color: #ffffff;
     border-radius: 12px;
 }
 
-.film-acteurs {
-    margin-bottom: 2rem;
-}
-
-.liste-acteurs {
+.acteurs {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+    margin-bottom: 2rem;
 }
 
 .acteur {
-    background-color: #e9ecef;
+    background-color: #f1f2f6;
     padding: 0.5rem 1rem;
     border-radius: 20px;
     font-size: 0.9rem;
-    transition: background-color 0.3s;
+    color: #000000;
+}
+
+.acteur:hover {
+    background-color: #dfe4ea;
 }
 
 .acteur:hover {
     background-color: #dee2e6;
 }
 
-/* Page header styles */
-section.film-detail .page-header {
-    background-color: #f8f9fa;
+section .page-header {
+    background-color: #ffffff;
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     margin-bottom: 2rem;
-    position: sticky !important;
-    top: 5rem;
-    z-index: 999;
 }
 
-section.film-detail .page-header h1 {
+section .page-header h1 {
     margin: 0 0 0.5rem 0;
-    color: #2c3e50;
+    color: #000000;
     font-size: 2rem;
 }
 
-section.film-detail .breadcrumb {
+section .breadcrumb {
     font-size: 0.9rem;
-    color: #6c757d;
+    color: #666666;
 }
 
-section.film-detail .breadcrumb a {
-    color: #3498db;
+section .breadcrumb a {
+    color: #ff6b6b;
     text-decoration: none;
 }
 
-section.film-detail .breadcrumb a:hover {
+section .breadcrumb a:hover {
     text-decoration: underline;
 }
 
@@ -436,7 +358,7 @@ section.film-detail .breadcrumb a:hover {
 }
 
 .film-retour a {
-    color: #3498db;
+    color: #ff6b6b;
     text-decoration: none;
     font-weight: bold;
 }
@@ -445,345 +367,14 @@ section.film-detail .breadcrumb a:hover {
     text-decoration: underline;
 }
 
-/* Cart */
-.panier-vide {
-    text-align: center;
-    padding: 3rem;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.panier-contenu {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 2rem;
-}
-
-.panier-film {
-    display: flex;
-    gap: 1rem;
-    background: white;
-    padding: 1rem;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.panier-film img {
-    width: 80px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-.panier-film-info {
-    flex: 1;
-}
-
-.panier-film-info h3 {
-    margin-bottom: 0.5rem;
-}
-
-.panier-film-info h3 a {
-    color: #333;
-    text-decoration: none;
-}
-
-.panier-film-info h3 a:hover {
-    color: #3498db;
-}
-
-.panier-film-info .prix {
-    font-weight: bold;
-    color: #3498db;
-}
-
-.panier-film-actions {
-    display: flex;
-    align-items: center;
-}
-
-.btn-supprimer {
-    padding: 0.5rem 1rem;
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.btn-supprimer:hover {
-    background-color: #c0392b;
-}
-
-.panier-total {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    height: fit-content;
-}
-
-.total-info {
-    margin-bottom: 1.5rem;
-}
-
-.total-info h3 {
-    margin-bottom: 0.5rem;
-}
-
-.total-montant {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #3498db;
-}
-
-.panier-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.btn-acheter,
-.btn-vider {
-    padding: 0.75rem;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    font-size: 1rem;
-}
-
-.btn-acheter {
-    background-color: #27ae60;
-    color: white;
-}
-
-.btn-vider {
-    background-color: #e74c3c;
-    color: white;
-}
-
-.btn-acheter:hover {
-    background-color: #229954;
-}
-
-.btn-vider:hover {
-    background-color: #c0392b;
-}
-
-/* Profile */
-.profil {
-    background: white;
-    border-radius: 8px;
-    padding: 2rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.profil-info {
-    text-align: center;
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid #eee;
-}
-
-.profil-section {
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid #eee;
-}
-
-.profil-section:last-child {
-    border-bottom: none;
-}
-
-.profil-section h3 {
-    margin-bottom: 1rem;
-    color: #333;
-}
-
-.films-achetes {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
-}
-
-.film-achete {
-    background: #f4f4f4;
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.3s;
-}
-
-.film-achete:hover {
-    transform: translateY(-2px);
-}
-
-.film-achete img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-}
-
-.film-achete-info {
-    padding: 1rem;
-}
-
-.film-achete-info h4 {
-    margin-bottom: 0.5rem;
-}
-
-.film-achete-info h4 a {
-    color: #333;
-    text-decoration: none;
-    font-size: 0.9rem;
-}
-
-.film-achete-info h4 a:hover {
-    color: #3498db;
-}
-
-.film-achete-info .prix {
-    font-weight: bold;
-    color: #3498db;
-    font-size: 0.9rem;
-}
-
-.date-achat {
-    font-size: 0.8rem;
-    color: #666;
-}
-
-.btn-logout {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background-color: #e74c3c;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-}
-
-.btn-logout:hover {
-    background-color: #c0392b;
-}
-
-/* Search */
-.recherche {
-    background: white;
-    border-radius: 8px;
-    padding: 2rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.resultats-info {
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #eee;
-}
-
-.aucun-resultat,
-.recherche-vide {
-    text-align: center;
-    padding: 3rem;
-    color: #666;
-}
-
-/* Category */
-.categorie {
-    background: white;
-    border-radius: 8px;
-    padding: 2rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.categorie h2 {
-    margin-bottom: 1rem;
-    color: #333;
-}
-
-/* Director */
-.realisateur {
-    background: white;
-    border-radius: 8px;
-    padding: 2rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.realisateur-header {
-    text-align: center;
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid #eee;
-}
-
-.realisateur-header h1 {
-    margin-bottom: 0.5rem;
-    color: #333;
-}
-
-.realisateur-info {
-    color: #666;
-}
-
-.films-realisateur {
-    margin-bottom: 2rem;
-}
-
-.carte-film .categorie,
-.carte-film .annee {
-    color: #666;
-    font-size: 0.9rem;
-    margin-bottom: 0.25rem;
-}
-
-/* Footer */
-footer {
-    background: #2c3e50;
-    color: white;
-    text-align: center;
-    padding: 2rem;
-    margin-top: 3rem;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
     .header-content {
         flex-direction: column;
         text-align: center;
-        padding: 0 1rem;
-    }
-    
-    .header-logo,
-    .header-nav,
-    .header-search,
-    .header-user {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .header-search {
-        max-width: 100%;
-    }
-    
-    .header-nav {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    
-    .header-user {
-        flex-wrap: wrap;
-        justify-content: center;
     }
     
     .hero h1 {
         font-size: 2rem;
-    }
-    
-    .hero p {
-        font-size: 1rem;
     }
     
     .grille-films {
@@ -819,59 +410,9 @@ footer {
         display: block;
         margin: 0 auto;
     }
-    
-    .panier-contenu {
-        grid-template-columns: 1fr;
-    }
-    
-    .panier-total {
-        order: -1;
-    }
-    
-    .films-achetes {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    }
-    
-    .liste-acteurs {
-        justify-content: center;
-    }
 }
 
 @media (max-width: 480px) {
-    main {
-        padding: 0 0.5rem;
-    }
-    
-    .hero {
-        padding: 2rem 1rem;
-    }
-    
-    .grille-films {
-        grid-template-columns: 1fr;
-    }
-    
-    .form-connexion,
-    .form-inscription,
-    .form-change-password {
-        margin: 1rem;
-        padding: 1.5rem;
-    }
-    
-    .carte-film img {
-        height: 250px;
-    }
-    
-    .panier-film {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .panier-film img {
-        width: 120px;
-        height: 180px;
-        margin: 0 auto;
-    }
-    
     .film-detail {
         padding: 1rem;
     }
@@ -912,5 +453,299 @@ footer {
     .acteur {
         font-size: 0.8rem;
         padding: 0.4rem 0.8rem;
+    }
+}
+
+.checkout, .confirmation {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.checkout-recap, .checkout-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.checkout-recap h2, .checkout-form h2 {
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    font-size: 1.5rem;
+}
+
+.film-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.film-info {
+    flex: 1;
+}
+
+.film-info h3, .film-info h4 {
+    margin-bottom: 0;
+    color: #000000;
+    font-size: 1.1rem;
+}
+
+.film-sous-total {
+    font-weight: bold;
+    color: #000000;
+    text-align: right;
+    font-size: 1.1rem;
+}
+
+.checkout-total {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #ff6b6b;
+}
+
+.total-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.total-montant {
+    color: #2ecc71;
+}
+
+.form-commande {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #000000;
+}
+
+.form-group input, .form-group select {
+    padding: 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #ff6b6b;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+}
+
+.btn-retour, .btn-confirmer {
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-retour {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-retour:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-confirmer {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.btn-confirmer:hover {
+    background-color: #27ae60;
+}
+
+.btn-commander {
+    display: inline-block;
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: center;
+    transition: all 0.3s;
+    margin-top: 1rem;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+}
+
+.btn-commander:hover {
+    background: linear-gradient(135deg, #27ae60, #229954);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+    border-color: #2ecc71;
+}
+
+.confirmation-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.confirmation-message {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: #2ecc71;
+    margin-bottom: 1rem;
+}
+
+.confirmation-message h2 {
+    color: #2ecc71;
+    margin-bottom: 1rem;
+}
+
+.commande-recap {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.commande-recap h3 {
+    margin-bottom: 1.5rem;
+    color: #000000;
+}
+
+.actions-suivantes {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.actions-suivantes h3 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #000000;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    background: #f1f2f6;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #000000;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: #ff6b6b;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.action-btn .icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.action-btn span:last-child {
+    font-weight: 500;
+}
+
+@media (max-width: 968px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .checkout, .confirmation {
+        padding: 1rem;
+    }
+    
+    .checkout-recap, .checkout-form, .confirmation-message, .commande-recap, .actions-suivantes {
+        padding: 1.5rem;
+    }
+    
+    .film-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .film-sous-total {
+        margin: 1rem 0 0 0;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .btn-retour, .btn-confirmer {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .actions-grid {
+        grid-template-columns: 1fr;
     }
 }

@@ -19,10 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur = 'Le mot de passe doit contenir au moins 6 caractères.';
     } else {
         try {
-            $stmt = $pdo->prepare('INSERT INTO utilisateurs (nom_utilisateur, email, mot_de_passe) VALUES (?, ?, ?)');
+            $requete = $pdo->prepare('INSERT INTO utilisateurs (nom_utilisateur, email, mot_de_passe) VALUES (?, ?, ?)');
             $mot_de_passe_hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
-            $stmt->execute([$nom_utilisateur, $email, $mot_de_passe_hash]);
-
+            $requete->execute([$nom_utilisateur, $email, $mot_de_passe_hash]);
             header('Location: connexion.php?inscrit=1');
             exit;
         } catch (PDOException $e) {
@@ -73,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 
     <p class="form-link">
-        Déjà un compte ? <a href="/Internet-Movies-DataBase/pages/connexion.php">Se connecter</a>
+        Déjà un compte ? <a href="connexion.php">Se connecter</a>
     </p>
 </section>
 

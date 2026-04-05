@@ -6,14 +6,14 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION['utilisateur_id'])) {
-    header('Location: /pages/connexion.php');
+    header('Location: ../pages/connexion.php');
     exit;
 }
 
-$titre_page = 'Panier';
+$id_utilisateur = $_SESSION['utilisateur_id'];
+$titre_page = 'Mon panier';
 require_once '../orga/header.php';
 
-$utilisateur_id = $_SESSION['utilisateur_id'];
 $message = $_SESSION['message'] ?? '';
 $erreur = $_SESSION['erreur'] ?? '';
 
@@ -23,40 +23,27 @@ unset($_SESSION['erreur']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['action'])) {
         if ($_POST['action'] === 'vider') {
-            $stmt = $pdo->prepare('DELETE FROM panier WHERE utilisateur_id = ?');
-            $stmt->execute([$utilisateur_id]);
+            $requete = $pdo->prepare('DELETE FROM panier WHERE utilisateur_id = ?');
+            $requete->execute([$id_utilisateur]);
             $message = 'Panier vidé avec succès.';
         } elseif ($_POST['action'] === 'supprimer' && isset($_POST['film_id'])) {
-            $film_id = $_POST['film_id'];
-            $stmt = $pdo->prepare('DELETE FROM panier WHERE utilisateur_id = ? AND film_id = ?');
-            $stmt->execute([$utilisateur_id, $film_id]);
+            $id_film = $_POST['film_id'];
+            $requete = $pdo->prepare('DELETE FROM panier WHERE utilisateur_id = ? AND film_id = ?');
+            $requete->execute([$id_utilisateur, $id_film]);
             $message = 'Film supprimé du panier.';
-        } elseif ($_POST['action'] === 'acheter') {
-            $stmt = $pdo->prepare('
-                INSERT INTO achats (utilisateur_id, film_id)
-                SELECT utilisateur_id, film_id FROM panier WHERE utilisateur_id = ?
-            ');
-            $stmt->execute([$utilisateur_id]);
-
-            $stmt = $pdo->prepare('DELETE FROM panier WHERE utilisateur_id = ?');
-            $stmt->execute([$utilisateur_id]);
-
-            $message = 'Achat effectué avec succès ! Les films ont été ajoutés à votre collection.';
         }
     }
 }
 
-$stmt = $pdo->prepare('
-    SELECT f.id, f.titre, f.prix, f.image, f.annee,
-           r.prenom AS realisateur_prenom, r.nom AS realisateur_nom
+$requete = $pdo->prepare('
+    SELECT f.id, f.titre, f.prix, f.image, f.annee
     FROM films f
     JOIN panier p ON f.id = p.film_id
-    JOIN realisateurs r ON f.realisateur_id = r.id
     WHERE p.utilisateur_id = ?
     ORDER BY f.titre
 ');
-$stmt->execute([$utilisateur_id]);
-$films_panier = $stmt->fetchAll();
+$requete->execute([$id_utilisateur]);
+$films_panier = $requete->fetchAll();
 
 $total = array_sum(array_column($films_panier, 'prix'));
 ?>
@@ -80,7 +67,7 @@ $total = array_sum(array_column($films_panier, 'prix'));
     <?php if (empty($films_panier)): ?>
         <div class="panier-vide">
             <p>Votre panier est vide.</p>
-            <a href="./index.php" class="btn-continuer">Continuer mes achats</a>
+            <a href="../index.php" class="btn-continuer">Continuer mes achats</a>
         </div>
     <?php else: ?>
         <div class="panier-contenu">
@@ -95,9 +82,6 @@ $total = array_sum(array_column($films_panier, 'prix'));
                                     <?= htmlspecialchars($film['titre']) ?>
                                 </a>
                             </h3>
-                            <p class="realisateur">
-                                <?= htmlspecialchars($film['realisateur_prenom'] . ' ' . $film['realisateur_nom']) ?>
-                            </p>
                             <p class="annee"><?= htmlspecialchars($film['annee']) ?></p>
                             <p class="prix"><?= number_format($film['prix'], 2) ?> €</p>
                         </div>
@@ -114,27 +98,23 @@ $total = array_sum(array_column($films_panier, 'prix'));
             </div>
 
             <div class="panier-total">
-                <div class="total-info">
-                    <h3>Total</h3>
-                    <p class="total-montant"><?= number_format($total, 2) ?> €</p>
-                </div>
+                <h3>Total</h3>
+                <p><?= number_format($total, 2) ?> €</p>
+                <?php if (!empty($films_panier)): ?>
+                    <a href="checkout.php" class="btn-commander">Passer la commande</a>
+                <?php endif; ?>
+            </div>
 
-                <div class="panier-actions">
-                    <form method="POST" class="form-achat">
-                        <input type="hidden" name="action" value="acheter">
-                        <button type="submit" class="btn-acheter">Acheter</button>
-                    </form>
-
-                    <form method="POST" class="form-vider" onsubmit="return confirm('Vider le panier ?')">
-                        <input type="hidden" name="action" value="vider">
-                        <button type="submit" class="btn-vider">Vider le panier</button>
-                    </form>
-                </div>
+            <div class="panier-actions">
+                <form method="POST" class="form-vider" onsubmit="return confirm('Vider le panier ?')">
+                    <input type="hidden" name="action" value="vider">
+                    <button type="submit" class="btn-vider">Vider le panier</button>
+                </form>
             </div>
         </div>
 
         <div class="panier-retour">
-            <a href="/index.php">← Continuer mes achats</a>
+            <a href="../index.php">← Continuer mes achats</a>
         </div>
     <?php endif; ?>
 </section>
